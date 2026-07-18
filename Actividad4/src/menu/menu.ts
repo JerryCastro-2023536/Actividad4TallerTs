@@ -22,7 +22,7 @@ export async function menu(){
             case "0":
                 console.log("Saliendo...");
                 rl.close();
-                return;
+                process.exit(0);
             default:
                 console.log("Opción no válida. Intenta de nuevo.");
                 await esperarTecla();
