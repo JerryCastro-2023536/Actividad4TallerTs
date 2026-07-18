@@ -20,26 +20,45 @@ export async function agregarProducto(
     nombre: string,
     precio: number,
     stock: number,
-    categoria: number,
-    estado: number,
+    categoria: number | Categoria,
+    estado: number | Estado,
     descuento: number
 ) {
-    if (descuento < 0 || descuento > 100) {
-        console.log("Descuento debe estar entre 0 y 100.");
-        return;
+    if (!Number.isInteger(id) || id <= 0) {
+        return "ID inválido.";
+    }
+
+    if (!nombre || !nombre.trim()) {
+        return "Nombre inválido.";
+    }
+
+    if (!Number.isFinite(precio) || precio < 0) {
+        return "Precio inválido.";
+    }
+
+    if (!Number.isInteger(stock) || stock < 0) {
+        return "Stock inválido.";
+    }
+
+    if (!Number.isFinite(descuento) || descuento < 0 || descuento > 100) {
+        return "Descuento debe estar entre 0 y 100.";
     }
 
     const productos = await readProductos();
 
     if (productos.some(p => p.id === id)) {
-        console.log("Ya existe un producto con ese ID.");
-        return;
+        return "Ya existe un producto con ese ID.";
     }
 
-    const cat: Categoria = categorias[categoria - 1] ?? "otro";
-    const est: Estado = estado === 2 ? "inactivo" : "activo";
+    const cat: Categoria = typeof categoria === "number"
+        ? categorias[categoria - 1] ?? "otro"
+        : categorias.includes(categoria) ? categoria : "otro";
 
-    productos.push({
+    const est: Estado = typeof estado === "number"
+        ? estado === 2 ? "inactivo" : "activo"
+        : estado === "inactivo" ? "inactivo" : "activo";
+
+    const nuevoProducto: producto = {
         id,
         nombre,
         precio,
@@ -48,10 +67,11 @@ export async function agregarProducto(
         estado: est,
         fecha_registro: new Date().toLocaleDateString(),
         descuento,
-    });
+    };
 
+    productos.push(nuevoProducto);
     await writeProducto(productos);
-    console.log("Producto agregado correctamente.");
+    return nuevoProducto;
 }
 
 export async function actualizarProducto(
@@ -59,37 +79,41 @@ export async function actualizarProducto(
     nombre: string,
     precio: number,
     stock: number,
-    categoria: number,
-    estado: number,
+    categoria: number | Categoria,
+    estado: number | Estado,
     descuento: number
 ) {
     const productos = await readProductos();
     const indice = productos.findIndex(p => p.id === id);
 
-    if (indice !== -1) {
-        if (descuento < 0 || descuento > 100) {
-            console.log("Descuento debe estar entre 0 y 100.");
-            return;
-        }
-
-        const cat: Categoria = categorias[categoria - 1] ?? "otro";
-        const est: Estado = estado === 2 ? "inactivo" : "activo";
-
-        productos[indice] = {
-            ...productos[indice],
-            nombre,
-            precio,
-            stock,
-            categoria: cat,
-            estado: est,
-            descuento,
-        };
-
-        await writeProducto(productos);
-        console.log("Producto actualizado correctamente.");
-    } else {
-        console.log("El producto no existe para actualizar.");
+    if (indice === -1) {
+        return "El producto no existe para actualizar.";
     }
+
+    if (descuento < 0 || descuento > 100) {
+        return "Descuento debe estar entre 0 y 100.";
+    }
+
+    const cat: Categoria = typeof categoria === "number"
+        ? categorias[categoria - 1] ?? "otro"
+        : categorias.includes(categoria) ? categoria : "otro";
+
+    const est: Estado = typeof estado === "number"
+        ? estado === 2 ? "inactivo" : "activo"
+        : estado === "inactivo" ? "inactivo" : "activo";
+
+    productos[indice] = {
+        ...productos[indice],
+        nombre,
+        precio,
+        stock,
+        categoria: cat,
+        estado: est,
+        descuento,
+    };
+
+    await writeProducto(productos);
+    return "Producto actualizado correctamente.";
 }
 
 export async function eliminarProducto(id: number) {
