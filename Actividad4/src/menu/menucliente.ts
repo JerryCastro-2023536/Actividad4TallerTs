@@ -1,6 +1,6 @@
-import { agregarClientes, listarClientes, actualizarCliente, eliminarCliente, buscarCliente } from "../service/clienteservice";
+import { agregarClientes, listarClientes, actualizarCliente, eliminarCliente, buscarCliente } from "../client/clienteClient";
 import { rl, clearConsole, esperarTecla } from "../utils/readline";
-import { menu } from "./menu";
+import * as clienteVal from "../validators/clienteValidator";
 
 export async function menuCliente() {
     while (true) {
@@ -59,26 +59,103 @@ export async function menuCliente() {
 async function agregarDatos() {
     console.log("|---- Registro ----|");
 
-    const id = await rl.question("ID del cliente: ");
-    const p_nombre = await rl.question("Nombre: ");
-    const p_edad = await rl.question("Edad: ");
-    const p_dpi = await rl.question("DPI: ");
-    const p_correo = await rl.question("Correo: ");
-    const p_telefono = await rl.question("Telefono: ");
-    const p_tipo = await rl.question(
-        "Tipo (1: Inicial, 2: Frecuente, 3: Fiel): ",
-    );
-    const p_estado = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+    let id: number;
+    while (true) {
+        const res = await rl.question("ID del cliente: ");
+        const v = clienteVal.validateId(res);
+        if (v.valid) {
+            id = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let nombre: string;
+    while (true) {
+        const res = await rl.question("Nombre: ");
+        const v = clienteVal.validateNombre(res);
+        if (v.valid) {
+            nombre = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let edad: number;
+    while (true) {
+        const res = await rl.question("Edad: ");
+        const v = clienteVal.validateEdad(res);
+        if (v.valid) {
+            edad = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let dpi: number;
+    while (true) {
+        const res = await rl.question("DPI: ");
+        const v = clienteVal.validateDpi(res);
+        if (v.valid) {
+            dpi = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let correo: string;
+    while (true) {
+        const res = await rl.question("Correo: ");
+        const v = clienteVal.validateCorreo(res);
+        if (v.valid) {
+            correo = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let telefono: number;
+    while (true) {
+        const res = await rl.question("Telefono: ");
+        const v = clienteVal.validateTelefono(res);
+        if (v.valid) {
+            telefono = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let tipo: number;
+    while (true) {
+        const res = await rl.question("Tipo (1: Inicial, 2: Frecuente, 3: Fiel): ");
+        const v = clienteVal.validateTipo(res);
+        if (v.valid) {
+            tipo = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let estado: number;
+    while (true) {
+        const res = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+        const v = clienteVal.validateEstado(res);
+        if (v.valid) {
+            estado = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
 
     const mensaje = await agregarClientes(
-        Number(id),
-        p_nombre,
-        Number(p_edad),
-        Number(p_dpi),
-        p_correo,
-        Number(p_telefono),
-        Number(p_tipo),
-        Number(p_estado),
+        id,
+        nombre,
+        edad,
+        dpi,
+        correo,
+        telefono,
+        tipo,
+        estado,
     );
     console.log(mensaje);
 }
@@ -86,26 +163,103 @@ async function agregarDatos() {
 async function actualizarDatos() {
     console.log("|---- Actualizar ----|");
 
-    const id = await rl.question("ID del cliente: ");
-    const p_nombre = await rl.question("Nombre: ");
-    const p_edad = await rl.question("Edad: ");
-    const p_dpi = await rl.question("DPI: ");
-    const p_correo = await rl.question("Correo: ");
-    const p_telefono = await rl.question("Telefono: ");
-    const p_tipo = await rl.question(
-        "Tipo (1: Inicial, 2: Frecuente, 3: Fiel): ",
-    );
-    const p_estado = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+    let id: number;
+    while (true) {
+        const res = await rl.question("ID del cliente: ");
+        const v = clienteVal.validateId(res);
+        if (v.valid) {
+            id = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let nombre: string;
+    while (true) {
+        const res = await rl.question("Nombre: ");
+        const v = clienteVal.validateNombre(res);
+        if (v.valid) {
+            nombre = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let edad: number;
+    while (true) {
+        const res = await rl.question("Edad: ");
+        const v = clienteVal.validateEdad(res);
+        if (v.valid) {
+            edad = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let dpi: number;
+    while (true) {
+        const res = await rl.question("DPI: ");
+        const v = clienteVal.validateDpi(res);
+        if (v.valid) {
+            dpi = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let correo: string;
+    while (true) {
+        const res = await rl.question("Correo: ");
+        const v = clienteVal.validateCorreo(res);
+        if (v.valid) {
+            correo = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let telefono: number;
+    while (true) {
+        const res = await rl.question("Telefono: ");
+        const v = clienteVal.validateTelefono(res);
+        if (v.valid) {
+            telefono = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let tipo: number;
+    while (true) {
+        const res = await rl.question("Tipo (1: Inicial, 2: Frecuente, 3: Fiel): ");
+        const v = clienteVal.validateTipo(res);
+        if (v.valid) {
+            tipo = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let estado: number;
+    while (true) {
+        const res = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+        const v = clienteVal.validateEstado(res);
+        if (v.valid) {
+            estado = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
 
     const mensaje = await actualizarCliente(
-        Number(id),
-        p_nombre,
-        Number(p_edad),
-        Number(p_dpi),
-        p_correo,
-        Number(p_telefono),
-        Number(p_tipo),
-        Number(p_estado),
+        id,
+        nombre,
+        edad,
+        dpi,
+        correo,
+        telefono,
+        tipo,
+        estado,
     );
     console.log(mensaje);
 }

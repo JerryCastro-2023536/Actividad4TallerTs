@@ -1,5 +1,6 @@
-import { agregarProducto, listarProductos, actualizarProducto, eliminarProducto, buscarProducto, CalcularIVA } from "../service/productoservice";
+import { agregarProducto, listarProductos, actualizarProducto, eliminarProducto, buscarProducto, CalcularIVA } from "../client/productoClient";
 import { rl, clearConsole, esperarTecla } from "../utils/readline";
+import * as productoVal from "../validators/productoValidator";
 
 export async function menuProducto() {
     while (true) {
@@ -66,22 +67,91 @@ export async function menuProducto() {
 async function agregarDatos() {
     console.log("|---- Registro de Producto ----|");
 
-    const p_id = await rl.question("ID del producto: ");
-    const p_nombre = await rl.question("Nombre: ");
-    const p_precio = await rl.question("Precio: ");
-    const p_stock = await rl.question("Stock: ");
-    const p_categoria = await rl.question("Categoría (1: Hogar, 2: Comida, 3: Electrónico, 4: Otro): ");
-    const p_descuento = await rl.question("Descuento (0-100): ");
-    const p_estado = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+    let id: number;
+    while (true) {
+        const res = await rl.question("ID del producto: ");
+        const v = productoVal.validateId(res);
+        if (v.valid) {
+            id = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let nombre: string;
+    while (true) {
+        const res = await rl.question("Nombre: ");
+        const v = productoVal.validateNombre(res);
+        if (v.valid) {
+            nombre = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let precio: number;
+    while (true) {
+        const res = await rl.question("Precio: ");
+        const v = productoVal.validatePrecio(res);
+        if (v.valid) {
+            precio = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let stock: number;
+    while (true) {
+        const res = await rl.question("Stock: ");
+        const v = productoVal.validateStock(res);
+        if (v.valid) {
+            stock = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let categoria: number;
+    while (true) {
+        const res = await rl.question("Categoría (1: Hogar, 2: Comida, 3: Electrónico, 4: Otro): ");
+        const v = productoVal.validateCategoria(res);
+        if (v.valid) {
+            categoria = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let descuento: number;
+    while (true) {
+        const res = await rl.question("Descuento (0-100): ");
+        const v = productoVal.validateDescuento(res);
+        if (v.valid) {
+            descuento = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let estado: number;
+    while (true) {
+        const res = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+        const v = productoVal.validateEstado(res);
+        if (v.valid) {
+            estado = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
     
     const mensaje = await agregarProducto(
-        Number(p_id),
-        p_nombre,
-        Number(p_precio),
-        Number(p_stock),
-        Number(p_categoria),
-        Number(p_estado),
-        Number(p_descuento),
+        id,
+        nombre,
+        precio,
+        stock,
+        categoria,
+        estado,
+        descuento,
     );
     console.log(mensaje);
 }
@@ -89,22 +159,91 @@ async function agregarDatos() {
 async function actualizarDatos(){
     console.log("|---- Actualizar Producto ----|");
 
-    const p_id = await rl.question("ID del producto a actualizar: ");
-    const p_nombre = await rl.question("Nuevo Nombre: ");
-    const p_precio = await rl.question("Nuevo Precio: ");
-    const p_stock = await rl.question("Nuevo Stock: ");
-    const p_categoria = await rl.question("Nueva Categoría (1: Hogar, 2: Comida, 3: Electrónico, 4: Otro): ");
-    const p_descuento = await rl.question("Descuento (0-100): ");
-    const p_estado = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+    let id: number;
+    while (true) {
+        const res = await rl.question("ID del producto a actualizar: ");
+        const v = productoVal.validateId(res);
+        if (v.valid) {
+            id = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let nombre: string;
+    while (true) {
+        const res = await rl.question("Nuevo Nombre: ");
+        const v = productoVal.validateNombre(res);
+        if (v.valid) {
+            nombre = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let precio: number;
+    while (true) {
+        const res = await rl.question("Nuevo Precio: ");
+        const v = productoVal.validatePrecio(res);
+        if (v.valid) {
+            precio = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let stock: number;
+    while (true) {
+        const res = await rl.question("Nuevo Stock: ");
+        const v = productoVal.validateStock(res);
+        if (v.valid) {
+            stock = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let categoria: number;
+    while (true) {
+        const res = await rl.question("Nueva Categoría (1: Hogar, 2: Comida, 3: Electrónico, 4: Otro): ");
+        const v = productoVal.validateCategoria(res);
+        if (v.valid) {
+            categoria = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let descuento: number;
+    while (true) {
+        const res = await rl.question("Descuento (0-100): ");
+        const v = productoVal.validateDescuento(res);
+        if (v.valid) {
+            descuento = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
+
+    let estado: number;
+    while (true) {
+        const res = await rl.question("Estado (1: Activo, 2: Inactivo): ");
+        const v = productoVal.validateEstado(res);
+        if (v.valid) {
+            estado = v.value!;
+            break;
+        }
+        console.log(`Error: ${v.error} Por favor, intente de nuevo.`);
+    }
 
     const mensaje = await actualizarProducto(
-        Number(p_id),
-        p_nombre,
-        Number(p_precio),
-        Number(p_stock),
-        Number(p_categoria),
-        Number(p_estado),
-        Number(p_descuento),
+        id,
+        nombre,
+        precio,
+        stock,
+        categoria,
+        estado,
+        descuento,
     );
     console.log(mensaje);
 }
