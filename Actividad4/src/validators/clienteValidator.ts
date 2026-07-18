@@ -41,13 +41,11 @@ export function validateCorreo(correo: any): ValidationResult<string> {
     }
     const cleanCorreo = correo.trim().toLowerCase();
     
-    // Check general email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(cleanCorreo)) {
         return { valid: false, error: "El formato del correo electrónico no es válido." };
     }
 
-    // Check allowed domains: @gmail, @outlook, @yahoo (including their TLDs like .com, .es, .com.gt)
     const domainRegex = /@(gmail|outlook|yahoo)\.[a-z]{2,6}(\.[a-z]{2,6})?$/;
     if (!domainRegex.test(cleanCorreo)) {
         return { valid: false, error: "Solo se permiten correos de los dominios @gmail, @outlook y @yahoo." };
