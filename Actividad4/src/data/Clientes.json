@@ -3,19 +3,19 @@
     "id": 1,
     "nombre": "Jerry",
     "edad": 17,
-    "dpi": 2432532,
-    "correo": "Jerry@gmail.com",
-    "telefono": 12345,
+    "dpi": 1234567890123,
+    "correo": "jerry@gmail.com",
+    "telefono": 12345678,
     "estado": "activo",
     "tipo_cliente": "INICIAL"
   },
   {
     "id": 2,
-    "nombre": "caldo",
-    "edad": 3,
-    "dpi": 34,
-    "correo": "sdgf",
-    "telefono": 34,
+    "nombre": "Juan",
+    "edad": 18,
+    "dpi": 2345678901234,
+    "correo": "juan@gmail.com",
+    "telefono": 87654321,
     "estado": "activo",
     "tipo_cliente": "INICIAL"
   }

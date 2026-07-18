@@ -1,12 +1,12 @@
 [
-    {
-        "id" : 1,
-        "nombre" : "Cafe",
-        "precio" : 3,
-        "stock" : 200,
-        "categoria" : "comida",
-        "estado" : "activo",
-        "fecha_registro" : "2024-06-10",
-        "descuento" : 22
-    }
+  {
+    "id": 1,
+    "nombre": "Queso",
+    "precio": 20,
+    "stock": 5000,
+    "categoria": "comida",
+    "estado": "activo",
+    "fecha_registro": "2024-06-10",
+    "descuento": 20
+  }
 ]
